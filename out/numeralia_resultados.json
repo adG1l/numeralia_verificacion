@@ -1,0 +1,467 @@
+{
+  "schema_meta": {
+    "proyecto": "Verificación Jalisco - Numeralia",
+    "version": "1.0.0",
+    "fecha_corte": "25 DE NOVIEMBRE 2026",
+    "ids": {
+      "RES_PERIODO": "Texto de periodo en encabezado de Resumen (propuesto)",
+      "RES_FECHA_CORTE": "Fecha de corte en encabezado de Resumen (propuesto)",
+      "OPE_FECHA_CORTE": "Fecha de corte en encabezado de Operativa (propuesto)",
+      "OPE_CORTE_TITULO": "Título de sección corte semanal en Operativa (propuesto)",
+      "OPE_PAPR_CANT": "Cantidad de pruebas aprobadas en Operativa (propuesto junto a OPE_PAPR)",
+      "OPE_PREP_CANT": "Cantidad de pruebas reprobadas en Operativa (propuesto junto a OPE_PREP)",
+      "OPE_VAPR_CANT": "Cantidad de vehículos aprobados en Operativa (propuesto junto a OPE_VAPR)",
+      "OPE_VREP_CANT": "Cantidad de vehículos reprobados en Operativa (propuesto junto a OPE_VREP)",
+      "OPE_CAPU_PCT": "Porcentaje de capacidad utilizada en Operativa (propuesto junto a OPE_CAPU)",
+      "FIN_FECHA_CORTE": "Fecha de corte en encabezado de Financiera (propuesto)",
+      "FIN_DPP_MONTO": "Monto por concepto en Distribución por prueba 1er intento (propuesto)",
+      "AMB_FECHA_CORTE": "Fecha de corte en encabezado de Ambiental (propuesto)",
+      "AMB_PFEP_DESC": "Subtítulo/descripción de proyectos FEPAJ en Ambiental (propuesto)",
+      "CEN_FECHA_CORTE": "Fecha de corte en encabezado de Centros (propuesto)",
+      "CEN_PTIE_UNIDAD": "Unidad/etiqueta de tiempo promedio de prueba en Centros (propuesto)"
+    }
+  },
+  "data": {
+    "meta": {
+      "RES_PERIODO": "01 de Enero 2027 al 25 de Noviembre 2027",
+      "RES_FECHA_CORTE": "25 de Noviembre 2027",
+      "OPE_FECHA_CORTE": "25 DE NOVIEMBRE 2026",
+      "OPE_CORTE_TITULO": "CORTE SEMANAL 1 DE NOVIEMBRE AL 11 DE NOVIEMBRE 2026",
+      "FIN_FECHA_CORTE": "25 DE NOVIEMBRE 2026",
+      "AMB_FECHA_CORTE": "25 DE NOVIEMBRE 2026",
+      "CEN_FECHA_CORTE": "25 DE NOVIEMBRE 2026"
+    },
+    "resumen": {
+      "RES_APL": {
+        "tipo": "Cantidad",
+        "valor": 334900,
+        "formato": "entero_coma"
+      },
+      "RES_CVOV": {
+        "tipo": "Cantidad",
+        "valor": 3129690,
+        "formato": "entero_coma"
+      },
+      "RES_PVPV": {
+        "tipo": "Porcentaje",
+        "valor": 9,
+        "formato": "porcentaje_entero"
+      },
+      "RES_APADE": {
+        "tipo": "Porcentaje",
+        "valor": 58,
+        "formato": "porcentaje_entero"
+      },
+      "RES_CALP": {
+        "tipo": "Terminación",
+        "valor": "9 y 0",
+        "subtexto": "TERMINACIÓN DE PLACA"
+      },
+      "RES_PDRP": {
+        "tipo": "Promedio",
+        "valor": 1500,
+        "formato": "entero_coma"
+      },
+      "RES_EPA": {
+        "tipo": "Cantidad",
+        "valor": 300000,
+        "formato": "entero_coma"
+      },
+      "RES_CITA": {
+        "tipo": "Cantidad",
+        "valor": 2000,
+        "formato": "entero_coma"
+      },
+      "RES_PASE": {
+        "tipo": "Cantidad",
+        "valor": 1000,
+        "formato": "entero_coma"
+      },
+      "RES_REIM": {
+        "tipo": "Cantidad",
+        "valor": 10,
+        "formato": "entero_dos_digitos"
+      },
+      "RES_ARB": {
+        "tipo": "Cantidad",
+        "valor": 1,
+        "formato": "entero_dos_digitos"
+      },
+      "RES_DIST": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo que retorne Monto y % por operador (3 elementos: OPERADOR, WEP, FEPAJ)",
+        "items": [
+          {
+            "sector": "OPERADOR",
+            "monto": 119,
+            "porcentaje": 21
+          },
+          {
+            "sector": "WEP",
+            "monto": 119,
+            "porcentaje": 21
+          },
+          {
+            "sector": "FEPAJ",
+            "monto": 119,
+            "porcentaje": 21
+          }
+        ]
+      }
+    },
+    "operativa": {
+      "OPE_PAPL": {
+        "tipo": "Número",
+        "origen_id": "RES_APL",
+        "valor": 507000,
+        "formato": "entero_coma"
+      },
+      "OPE_PAPR": {
+        "tipo": "Número con porcentaje",
+        "porcentaje": 75,
+        "OPE_PAPR_CANT_propuesto": 380250
+      },
+      "OPE_PREP": {
+        "tipo": "Número con porcentaje",
+        "porcentaje": 25,
+        "OPE_PREP_CANT_propuesto": 126750
+      },
+      "OPE_VVER": {
+        "tipo": "Cantidad",
+        "valor": 500000,
+        "formato": "entero_coma"
+      },
+      "OPE_VAPR": {
+        "tipo": "Porcentaje",
+        "porcentaje": 78,
+        "OPE_VAPR_CANT_propuesto": 390000
+      },
+      "OPE_VREP": {
+        "tipo": "Porcentaje",
+        "porcentaje": 22,
+        "OPE_VREP_CANT_propuesto": 110000
+      },
+      "OPE_COMP": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de ultimos 3 años con ESTOS DATOS: pruebas aplicadas, vehiculos aprobados, porcentaje aprobado, aumento vehicular y aumento de pruebas ambas con respecto al año actual",
+        "items": [
+          {
+            "anio": 2025,
+            "pruebas_aplicadas": 908246,
+            "vehiculos_verificados": 812834,
+            "vehiculos_aprobados": 593876,
+            "porcentaje_aprobado": 73,
+            "aumento_vehicular_vs_actual": -38,
+            "aumento_pruebas_vs_actual": -41
+          },
+          {
+            "anio": 2024,
+            "pruebas_aplicadas": 306694,
+            "vehiculos_verificados": 269246,
+            "vehiculos_aprobados": 228803,
+            "porcentaje_aprobado": 85,
+            "aumento_vehicular_vs_actual": 86,
+            "aumento_pruebas_vs_actual": 76
+          },
+          {
+            "anio": 2023,
+            "pruebas_aplicadas": 693340,
+            "vehiculos_verificados": 593256,
+            "vehiculos_aprobados": 492396,
+            "porcentaje_aprobado": 83,
+            "aumento_vehicular_vs_actual": -16,
+            "aumento_pruebas_vs_actual": -22
+          }
+        ]
+      },
+      "OPE_CITA": {
+        "tipo": "Cantidad",
+        "valor": 11518,
+        "formato": "entero_coma"
+      },
+      "OPE_CAPO": {
+        "tipo": "Cantidad",
+        "valor": 10000,
+        "formato": "entero_coma"
+      },
+      "RES_PASE": {
+        "tipo": "Cantidad",
+        "valor": 138310,
+        "formato": "entero_coma"
+      },
+      "OPE_CAPU": {
+        "tipo": "Cantidad",
+        "valor": 1500,
+        "formato": "entero_coma",
+        "OPE_CAPU_PCT_propuesto": 15
+      },
+      "OPE_CAH": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de datos con los ultimos 4 años de pruebas aplicadas y vehiculos verificados",
+        "items": [
+          {
+            "anio": 2025,
+            "pruebas_aplicadas": 1172094,
+            "vehiculos_verificados": 63,
+            "vehiculos_verificados_unidad": "%"
+          },
+          {
+            "anio": 2024,
+            "pruebas_aplicadas": 333244,
+            "vehiculos_verificados": 75,
+            "vehiculos_verificados_unidad": "%"
+          },
+          {
+            "anio": 2023,
+            "pruebas_aplicadas": 824086,
+            "vehiculos_verificados": 70,
+            "vehiculos_verificados_unidad": "%"
+          },
+          {
+            "anio": 2022,
+            "pruebas_aplicadas": 312897,
+            "vehiculos_verificados": 81,
+            "vehiculos_verificados_unidad": "%"
+          }
+        ]
+      }
+    },
+    "financiera": {
+      "FIN_TOT": {
+        "tipo": "Cantidad",
+        "valor": 1981900,
+        "formato": "moneda_entero"
+      },
+      "FIN_DPP": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de datos con los ultimos 4 años de monto por centro, proveedor y fepaj",
+        "items": [
+          {
+            "anio_o_concepto": "CENTROS DE VERIFICACIÓN",
+            "anio": 2026,
+            "monto_centro": 200,
+            "monto_proveedor": 100,
+            "monto_fepaj": 50
+          },
+          {
+            "anio_o_concepto": "PROVEEDOR",
+            "anio": 2025,
+            "monto_centro": 200,
+            "monto_proveedor": 100,
+            "monto_fepaj": 50
+          },
+          {
+            "anio_o_concepto": "FEPAJ",
+            "anio": 2024,
+            "monto_centro": 200,
+            "monto_proveedor": 100,
+            "monto_fepaj": 50
+          },
+          {
+            "anio_o_concepto": "HISTORICO_4",
+            "anio": 2023,
+            "monto_centro": 200,
+            "monto_proveedor": 100,
+            "monto_fepaj": 50
+          }
+        ]
+      },
+      "FIN_DEC": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de datos con los ultimos 4 años de operador, centro, monto y participacion",
+        "items": [
+          {
+            "anio": 2026,
+            "concepto": "OPERADOR Y CENTRO",
+            "operador": "OPERADOR",
+            "centro": "CENTRO",
+            "monto": 150,
+            "participacion": "OPERATIVO"
+          },
+          {
+            "anio": 2025,
+            "concepto": "OPERADOR Y CENTRO",
+            "operador": "OPERADOR",
+            "centro": "CENTRO",
+            "monto": 150,
+            "participacion": "OPERATIVO"
+          },
+          {
+            "anio": 2024,
+            "concepto": "OPERADOR Y CENTRO",
+            "operador": "OPERADOR",
+            "centro": "CENTRO",
+            "monto": 150,
+            "participacion": "OPERATIVO"
+          },
+          {
+            "anio": 2023,
+            "concepto": "OPERADOR Y CENTRO",
+            "operador": "OPERADOR",
+            "centro": "CENTRO",
+            "monto": 150,
+            "participacion": "OPERATIVO"
+          }
+        ]
+      }
+    },
+    "ambiental": {
+      "AMB_CPAR": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de 3x3 datos: el top 3 de verificados (filas) con aprobados, rechazados y cant de verificados en columnas",
+        "items": [
+          {
+            "modelo": "2020",
+            "aprobados": 0,
+            "rechazados": 0,
+            "verificados": 0
+          },
+          {
+            "modelo": "2005",
+            "aprobados": 0,
+            "rechazados": 0,
+            "verificados": 0
+          },
+          {
+            "modelo": "1999",
+            "aprobados": 0,
+            "rechazados": 0,
+            "verificados": 0
+          }
+        ]
+      },
+      "AMB_VASI": {
+        "tipo": "Cantidad",
+        "valor": 60000,
+        "formato": "entero_coma"
+      },
+      "AMB_MREC": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo con el top 5 de motivos de rechazo y %",
+        "items": [
+          {
+            "motivo": "Emisiones",
+            "porcentaje": 50
+          },
+          {
+            "motivo": "Opacidad / Gases",
+            "porcentaje": 0
+          },
+          {
+            "motivo": "Sistema OBD",
+            "porcentaje": 0
+          },
+          {
+            "motivo": "Fugas / Componentes",
+            "porcentaje": 0
+          },
+          {
+            "motivo": "Otros",
+            "porcentaje": 0
+          }
+        ]
+      },
+      "AMB_PFEP": {
+        "tipo": "Cantidad",
+        "valor": 4,
+        "formato": "entero_dos_digitos",
+        "AMB_PFEP_DESC_propuesto": "REALIZADOS Y COMPLETADOS"
+      }
+    },
+    "centros": {
+      "RES_APL": {
+        "tipo": "Cantidad",
+        "origen_id": "RES_APL",
+        "valor": 30000,
+        "formato": "entero_coma"
+      },
+      "CEN_CACT": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de dos datos: cuantos / cuantos",
+        "valores": [
+          21,
+          23
+        ],
+        "texto": "21/23"
+      },
+      "CEN_LACT": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo de dos datos: cuantos / cuantos",
+        "valores": [
+          23,
+          94
+        ],
+        "texto": "23/94"
+      },
+      "CEN_PVSC": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Calculado de todos los centros cuantos / cuantos",
+        "valores": [
+          100,
+          1000
+        ],
+        "texto": "100/1,000"
+      },
+      "CEN_HOP": {
+        "tipo": "Arreglo",
+        "comentario_xls": "dos datos",
+        "valores": [
+          "08:00",
+          "19:50"
+        ],
+        "texto": "08:00 - 19:50"
+      },
+      "CEN_HACT": {
+        "tipo": "Arreglo",
+        "comentario_xls": "dos datos",
+        "valores": [
+          "09:00",
+          "13:00"
+        ],
+        "texto": "09:00 - 13:00"
+      },
+      "CEN_PXH": {
+        "tipo": "Cantidad",
+        "valor": 100,
+        "formato": "entero_coma"
+      },
+      "CEN_PTIE": {
+        "tipo": "Número",
+        "valor": "30:00",
+        "CEN_PTIE_UNIDAD_propuesto": "MIN"
+      },
+      "CEN_PEXT": {
+        "tipo": "Arreglo",
+        "comentario_xls": "muestra dos datos en formato de porcentaje %",
+        "valores": [
+          26,
+          65
+        ],
+        "texto": "26%/65%"
+      },
+      "CEN_PFOR": {
+        "tipo": "Cantidad",
+        "valor": 100000,
+        "formato": "entero_coma"
+      },
+      "CEN_DEPC": {
+        "tipo": "Arreglo",
+        "comentario_xls": "Arreglo ultimos 2 años por centro con dos datos",
+        "items": [
+          {
+            "indicador": "2025",
+            "dato_1": 21,
+            "dato_2": 23,
+            "valor_texto": "21/23"
+          },
+          {
+            "indicador": "2024",
+            "dato_1": 23,
+            "dato_2": 94,
+            "valor_texto": "23/94"
+          }
+        ]
+      }
+    }
+  }
+}

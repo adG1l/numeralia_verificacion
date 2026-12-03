@@ -1,0 +1,39 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Cache y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter Notebook checkpoints y salidas pesadas opcionales
+.ipynb_checkpoints/
+# Descomenta las siguientes líneas si no quieres versionar salidas generadas o datos crudos:
+# out/*.json
+# data/*.xlsx
+# data/*.csv
+
+# Airflow local (si pruebas Airflow dentro del proyecto)
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+*.pid
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

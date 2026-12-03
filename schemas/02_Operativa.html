@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación Jalisco - Operativa</title>
+  <style>
+:root {
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --text-dark: #43474a;
+  --text-muted: #7a8086;
+  --text-light: #9ca2a8;
+  --teal: #00b2a9;
+  --teal-header: #5c656b;
+  --orange: #ff8a00;
+  --row-alt: #e6e8ea;
+  --border-soft: #eef0f2;
+  --shadow-card: 0 6px 18px rgba(30, 41, 59, 0.08), 0 1px 3px rgba(30, 41, 59, 0.05);
+  --footer-bar: #636a70;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #d8dce0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  padding: 20px 12px 40px;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--bg-page);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+  position: relative;
+  overflow: hidden;
+  padding: 36px 56px 0;
+}
+
+/* Barra superior discreta de navegación para volver siempre a Resumen (Página 1) */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e3e6e9;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.btn-resumen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--teal);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 7px;
+  letter-spacing: 0.4px;
+  transition: opacity 0.15s ease;
+}
+
+.btn-resumen:hover {
+  opacity: 0.9;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.nav-links a.active {
+  color: var(--teal);
+  background: rgba(0, 178, 169, 0.1);
+}
+
+/* Header principal */
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.brand-title {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.8px;
+  color: var(--text-dark);
+}
+
+.brand-title .jalisco {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.meta-right {
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.meta-right .vista-nombre {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  color: #555b61;
+  text-transform: uppercase;
+}
+
+/* Tarjetas de sección */
+.card-section {
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 24px 28px 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-soft);
+}
+
+.section-heading {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #52585e;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* KPIs */
+.kpi-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 20px;
+  align-items: center;
+  text-align: center;
+}
+
+.kpi-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 20px;
+  align-items: center;
+  text-align: center;
+}
+
+.kpi-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+}
+
+.kpi-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #545a60;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+
+.kpi-label {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.kpi-sub {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.placa-badge {
+  background-color: var(--orange);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 22px;
+  min-width: 195px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(255, 138, 0, 0.25);
+}
+
+.placa-badge .placa-num {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.placa-badge .placa-txt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* Filas de dos columnas inferiores */
+.two-col-sections {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.two-col-sections .card-section {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Tablas modulares estilo cápsula */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 7px;
+}
+
+.data-table th {
+  background-color: var(--teal-header);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 11px 10px;
+  text-align: center;
+}
+
+.data-table th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.data-table th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.data-table th + th,
+.data-table td + td {
+  border-left: 3px solid #ffffff;
+}
+
+.data-table td.pill-key {
+  background-color: var(--teal);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 8px 0 0 8px;
+  white-space: nowrap;
+}
+
+.data-table td.pill-val {
+  background-color: var(--row-alt);
+  color: #3d4247;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  padding: 9px 10px;
+}
+
+.data-table td.pill-val:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.data-table tr.single-pill td {
+  border-radius: 8px;
+}
+
+/* Pie de página con logos y franja inferior */
+.doc-footer {
+  margin-top: 26px;
+  padding: 12px 0 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 64px;
+}
+
+.doc-footer img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bottom-bar {
+  height: 22px;
+  background-color: var(--footer-bar);
+  margin: 0 -56px;
+}
+
+@media (max-width: 760px) {
+  .sheet {
+    padding: 24px 18px 0;
+  }
+  .bottom-bar {
+    margin: 0 -18px;
+  }
+  .doc-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .meta-right {
+    text-align: left;
+  }
+  .kpi-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .two-col-sections {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <nav class="nav-bar" aria-label="Navegación de vistas">
+      <a href="01_Resumen.html" class="btn-resumen">← Regresar a Resumen (Pág. 1)</a>
+      <div class="nav-links">
+        <a href="01_Resumen.html" class="">01 Resumen</a>
+<a href="02_Operativa.html" class="active">02 Operativa</a>
+<a href="03_Financiera.html" class="">03 Financiera</a>
+<a href="04_Ambiental.html" class="">04 Ambiental</a>
+<a href="05_Centros.html" class="">05 Centros</a>
+      </div>
+    </nav>
+
+    <header class="doc-header">
+      <div class="brand-title">Verificación <span class="jalisco">Jalisco</span></div>
+      <div class="meta-right">
+        <div class="vista-nombre">OPERATIVA</div>
+        <div id="txt-ope-fecha">25 DE NOVIEMBRE 2026</div>
+      </div>
+    </header>
+
+    <section class="card-section">
+      <h2 class="section-heading" id="txt-ope-corte">CORTE SEMANAL 1 DE NOVIEMBRE AL 11 DE NOVIEMBRE 2026</h2>
+      <div class="kpi-grid-3">
+        <div class="kpi-item">
+          <div class="kpi-value" id="OPE_PAPL">—</div>
+          <div class="kpi-label">PRUEBAS<br/>APLICADAS</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value" id="OPE_PAPR">—</div>
+          <div class="kpi-label">PRUEBAS<br/>APROBADAS</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value" id="OPE_PREP">—</div>
+          <div class="kpi-label">PRUEBAS<br/>REPROBADAS</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value" id="OPE_VVER">—</div>
+          <div class="kpi-label">VEHÍCULOS<br/>VERIFICADOS</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value" id="OPE_VAPR">—</div>
+          <div class="kpi-label">VEHÍCULOS<br/>APROBADOS</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value" id="OPE_VREP">—</div>
+          <div class="kpi-label">VEHÍCULOS<br/>REPROBADOS</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <h2 class="section-heading">COMPARATIVO MISMO PERIODO AÑOS ANTERIORES</h2>
+      <table class="data-table" id="OPE_COMP">
+        <thead>
+          <tr>
+            <th>AÑO</th>
+            <th>PRUEBAS<br/>APLICADAS</th>
+            <th>VEHÍCULOS<br/>VERIFICADOS</th>
+            <th>VEHÍCULOS<br/>APROBADOS</th>
+            <th>PORCENTAJE<br/>APROBADO</th>
+            <th>AUMENTO<br/>VEHICULAR<br/>2026</th>
+            <th>AUMENTO<br/>PRUEBAS<br/>2026</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <div class="two-col-sections">
+      <section class="card-section">
+        <h2 class="section-heading">GESTIÓN Y CAPACIDAD<br/>OPERATIVA</h2>
+        <div class="kpi-grid-2">
+          <div class="kpi-item">
+            <div class="kpi-value" id="OPE_CITA">—</div>
+            <div class="kpi-label">CITAS<br/>PROGRAMADAS</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value" id="OPE_CAPO">—</div>
+            <div class="kpi-label">CAPACIDAD<br/>OPERATIVA</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value" id="RES_PASE">—</div>
+            <div class="kpi-label">PASES DE ESTANCIA<br/>TEMPORAL</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-value" id="OPE_CAPU">—</div>
+            <div class="kpi-label">CAPACIDAD<br/>UTILIZADA</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section">
+        <h2 class="section-heading">CIERRE ANUAL HISTÓRICO</h2>
+        <table class="data-table" id="OPE_CAH">
+          <thead>
+            <tr>
+              <th>AÑO</th>
+              <th>PRUEBAS<br/>APLICADAS</th>
+              <th>VEHÍCULOS<br/>VERIFICADOS</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      <img src="assets/logo_medio_ambiente.png" alt="Medio Ambiente y Desarrollo Territorial" />
+      <img src="assets/logo_jalisco.png" alt="Jalisco Gobierno del Estado" />
+    </footer>
+    <div class="bottom-bar"></div>
+  </div>
+
+  <script>
+
+function fmtNum(val) {
+  if (val === null || val === undefined || val === "") return "—";
+  if (typeof val === "number") {
+    return val.toLocaleString("en-US");
+  }
+  return String(val);
+}
+
+function fmtTwoDigits(val) {
+  if (val === null || val === undefined || val === "") return "—";
+  const n = Number(val);
+  if (Number.isNaN(n)) return String(val);
+  return n < 10 ? "0" + n : String(n);
+}
+
+function fmtPct(val) {
+  if (val === null || val === undefined || val === "") return "—";
+  return `${val}%`;
+}
+
+function fmtMoney(val) {
+  if (val === null || val === undefined || val === "") return "—";
+  const n = Number(val);
+  if (Number.isNaN(n)) return String(val);
+  return `$${n.toLocaleString("en-US")}`;
+}
+
+async function loadNumeraliaJSON() {
+  const res = await fetch("./numeralia_schema_y_mock.json", { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error("No se pudo cargar numeralia_schema_y_mock.json");
+  }
+  return await res.json();
+}
+
+
+(async () => {
+  const payload = await loadNumeraliaJSON();
+  const o = payload.data.operativa;
+  const m = payload.data.meta;
+
+  document.getElementById("txt-ope-fecha").textContent = m.OPE_FECHA_CORTE;
+  document.getElementById("txt-ope-corte").textContent = m.OPE_CORTE_TITULO;
+
+  document.getElementById("OPE_PAPL").textContent = fmtNum(o.OPE_PAPL.valor);
+  document.getElementById("OPE_PAPR").textContent = fmtPct(o.OPE_PAPR.porcentaje);
+  document.getElementById("OPE_PREP").textContent = fmtPct(o.OPE_PREP.porcentaje);
+  document.getElementById("OPE_VVER").textContent = fmtNum(o.OPE_VVER.valor);
+  document.getElementById("OPE_VAPR").textContent = fmtPct(o.OPE_VAPR.porcentaje);
+  document.getElementById("OPE_VREP").textContent = fmtPct(o.OPE_VREP.porcentaje);
+
+  document.getElementById("OPE_CITA").textContent = fmtNum(o.OPE_CITA.valor);
+  document.getElementById("OPE_CAPO").textContent = fmtNum(o.OPE_CAPO.valor);
+  document.getElementById("RES_PASE").textContent = fmtNum(o.RES_PASE.valor);
+  document.getElementById("OPE_CAPU").textContent = fmtNum(o.OPE_CAPU.valor);
+
+  const compBody = document.querySelector("#OPE_COMP tbody");
+  compBody.innerHTML = "";
+  (o.OPE_COMP.items || []).forEach(row => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="pill-key">${row.anio}</td>
+      <td class="pill-val">${fmtNum(row.pruebas_aplicadas)}</td>
+      <td class="pill-val">${fmtNum(row.vehiculos_verificados)}</td>
+      <td class="pill-val">${fmtNum(row.vehiculos_aprobados)}</td>
+      <td class="pill-val">${fmtPct(row.porcentaje_aprobado)}</td>
+      <td class="pill-val">${fmtPct(row.aumento_vehicular_vs_actual)}</td>
+      <td class="pill-val">${fmtPct(row.aumento_pruebas_vs_actual)}</td>
+    `;
+    compBody.appendChild(tr);
+  });
+
+  const cahBody = document.querySelector("#OPE_CAH tbody");
+  cahBody.innerHTML = "";
+  (o.OPE_CAH.items || []).forEach(row => {
+    const verifFmt = row.vehiculos_verificados_unidad === "%"
+      ? fmtPct(row.vehiculos_verificados)
+      : fmtNum(row.vehiculos_verificados);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="pill-key">${row.anio}</td>
+      <td class="pill-val">${fmtNum(row.pruebas_aplicadas)}</td>
+      <td class="pill-val">${verifFmt}</td>
+    `;
+    cahBody.appendChild(tr);
+  });
+})();
+  </script>
+</body>
+</html>
